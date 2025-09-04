@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Trainer Profile</h2>
+{% if trainer %}
+  <div class="card"><p><strong>Name:</strong> {{ trainer.name }}</p><p><strong>Email:</strong> {{ trainer.email }}</p><p><strong>Schedule:</strong> {{ trainer.schedule }}</p></div>
+  <div class="card">
+    <h3>Assigned Members</h3>
+    <ul>
+      {% for m in assigned %}
+      <li>{{ m.name }} ({{ m.email }})</li>
+      {% else %}
+      <li>No members assigned yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  <p>No trainer profile linked to your account. Ask admin to set your user email as a trainer's email.</p>
+{% endif %}
+{% endblock %}

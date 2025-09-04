@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="stats">
+  <div class="stat"><div class="stat-num">{{ total_members }}</div><div class="stat-label">Members</div></div>
+  <div class="stat"><div class="stat-num">{{ total_revenue|currency }}</div><div class="stat-label">Revenue</div></div>
+  <div class="stat"><div class="stat-num">{{ todays_attendance }}</div><div class="stat-label">Today's Attendance</div></div>
+</div>
+<div class="charts">
+  <div class="chart-card">
+    <h3>Revenue (Last 6 Months)</h3>
+    <canvas id="revenueChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Attendance (Last 14 Days)</h3>
+    <canvas id="attendanceChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Members by Plan</h3>
+    <canvas id="plansChart"></canvas>
+  </div>
+</div>
+<script>
+fetch("{{ url_for('chart_data') }}").then(r => r.json()).then(d => {
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: { labels: d.months, datasets: [{ label: 'Revenue', data: d.revenues }]},
+    options: { responsive: true }
+  });
+  new Chart(document.getElementById('attendanceChart'), {
+    type: 'bar',
+    data: { labels: d.days, datasets: [{ label: 'Attendance', data: d.attendance }]},
+    options: { responsive: true }
+  });
+  new Chart(document.getElementById('plansChart'), {
+    type: 'doughnut',
+    data: { labels: d.plans, datasets: [{ label: 'Members', data: d.plan_counts }]},
+    options: { responsive: true }
+  });
+});
+</script>
+{% endblock %}

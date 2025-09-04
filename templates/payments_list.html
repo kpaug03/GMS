@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Payments</h2>
+<div class="grid-2">
+  <div>
+    <h3>Record Payment</h3>
+    <form method="post" action="{{ url_for('payment_create') }}" class="form-grid">
+      <label>Member
+        <select name="member_id" required>
+          {% for m in members %}
+          <option value="{{ m.id }}">{{ m.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Amount <input type="number" step="0.01" name="amount" required></label>
+      <label>Date <input type="date" name="date"></label>
+      <label>Method <input name="method" placeholder="Cash, Card, UPI, ..."></label>
+      <button class="btn btn-primary">Save</button>
+    </form>
+  </div>
+  <div>
+    <h3>History</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Date</th><th>Method</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for p in payments %}
+        <tr>
+          <td>{{ p.id }}</td><td>{{ p.member.name if p.member else '-' }}</td><td>{{ p.amount|currency }}</td><td>{{ p.date }}</td><td>{{ p.method }}</td>
+          <td>
+            <form method="post" action="{{ url_for('payment_delete', pid=p.id) }}" onsubmit="return confirm('Delete payment?')">
+              <button class="btn danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

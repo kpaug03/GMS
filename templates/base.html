@@ -1,0 +1,56 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gym Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="{{ url_for('home') }}">🏋️ Gym</a>
+    <div class="spacer"></div>
+    <a href="{{ url_for('home') }}">Home</a>
+    {% if current_user.is_authenticated %}
+      {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('members_list') }}">Members</a>
+        <a href="{{ url_for('memberships_list') }}">Plans</a>
+        <a href="{{ url_for('trainers_list') }}">Trainers</a>
+        <a href="{{ url_for('equipment_list') }}">Equipment</a>
+        <a href="{{ url_for('payments_list') }}">Payments</a>
+        <a href="{{ url_for('attendance_page') }}">Attendance</a>
+        <a href="{{ url_for('reports') }}">Reports</a>
+      {% elif current_user.role == 'trainer' %}
+        <a href="{{ url_for('members_list') }}">Members</a>
+        <a href="{{ url_for('attendance_page') }}">Attendance</a>
+      {% else %}
+        <a href="{{ url_for('profile') }}">My Profile</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="btn">Login</a>
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+    {% endif %}
+  </nav>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash">
+          {% for category, message in messages %}
+            <div class="flash-msg {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <p></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Trainers</h2>
+<div class="grid-2">
+  <div>
+    <h3>Add Trainer</h3>
+    <form method="post" action="{{ url_for('trainer_create') }}" class="form-grid">
+      <label>Name <input name="name" required></label>
+      <label>Specialization <input name="specialization"></label>
+      <label>Phone <input name="phone"></label>
+      <label>Email <input type="email" name="email"></label>
+      <label>Schedule <textarea name="schedule" rows="4" placeholder="e.g., Mon-Fri 9am-5pm"></textarea></label>
+      <button class="btn btn-primary">Add</button>
+    </form>
+  </div>
+  <div>
+    <h3>All Trainers</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Email</th><th>Schedule</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for t in trainers %}
+        <tr>
+          <td>{{ t.id }}</td><td>{{ t.name }}</td><td>{{ t.specialization }}</td><td>{{ t.email }}</td><td>{{ t.schedule }}</td>
+          <td>
+            <details>
+              <summary>Edit</summary>
+              <form method="post" action="{{ url_for('trainer_update', tid=t.id) }}" class="form-grid compact">
+                <label>Name <input name="name" value="{{ t.name }}"></label>
+                <label>Specialization <input name="specialization" value="{{ t.specialization }}"></label>
+                <label>Phone <input name="phone" value="{{ t.phone }}"></label>
+                <label>Email <input type="email" name="email" value="{{ t.email }}"></label>
+                <label>Schedule <textarea name="schedule" rows="3">{{ t.schedule }}</textarea></label>
+                <button class="btn btn-primary">Save</button>
+              </form>
+              <form method="post" action="{{ url_for('trainer_delete', tid=t.id) }}" onsubmit="return confirm('Delete trainer?')">
+                <button class="btn danger">Delete</button>
+              </form>
+            </details>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

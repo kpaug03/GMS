@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>My Profile</h2>
+{% if member %}
+<div class="grid-2">
+  <div class="card">
+    <h3>Details</h3>
+    <p><strong>Name:</strong> {{ member.name }}</p>
+    <p><strong>Email:</strong> {{ member.email }}</p>
+    <p><strong>Plan:</strong> {{ member.membership.name if member.membership else '-' }}</p>
+    <p><strong>Joined:</strong> {{ member.join_date }}</p>
+  </div>
+  <div class="card">
+    <h3>Attendance</h3>
+    <ul>
+      {% for a in attendance %}
+      <li>{{ a.date }} - {{ a.status }}</li>
+      {% else %}
+      <li>No attendance records yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+<div class="card">
+  <h3>Payments</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Amount</th><th>Date</th><th>Method</th></tr></thead>
+    <tbody>
+      {% for p in payments %}
+      <tr><td>{{ p.id }}</td><td>{{ p.amount|currency }}</td><td>{{ p.date }}</td><td>{{ p.method }}</td></tr>
+      {% else %}
+      <tr><td colspan="4">No payments yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>No profile found for your user. Contact admin.</p>
+{% endif %}
+{% endblock %}

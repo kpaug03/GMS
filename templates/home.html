@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Transform Your Fitness Journey</h1>
+    <p>Modern facilities, expert trainers, and personalized plans—all in one place.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Join Now</a>
+      <a href="{{ url_for('login') }}" class="btn">Member Login</a>
+    </div>
+  </div>
+  <div class="hero-art">💪</div>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <h3>Certified Trainers</h3>
+    <p>Work with the best professionals to reach your goals safely and effectively.</p>
+  </div>
+  <div class="card">
+    <h3>Flexible Plans</h3>
+    <p>Choose a membership plan that fits your lifestyle and budget.</p>
+  </div>
+  <div class="card">
+    <h3>Premium Equipment</h3>
+    <p>Top-of-the-line machines and weights for every training style.</p>
+  </div>
+</section>
+{% endblock %}
